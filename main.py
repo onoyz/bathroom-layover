@@ -1,25 +1,29 @@
 """A Commute With a Layover.
 
-One line about a 6:42 sneeze, a pulled back, and a bathroom commute with a layover, written to the entry file for the sick-day excuse bounty.
+The sick-day excuse: a 6:42 sneeze, a pulled back, and a bathroom
+that has become a commute with a layover, for the calling-in-sick bounty.
 """
 
 from pathlib import Path
 
-MESSAGE = 'I have to call in sick: I sneezed at 6:42, pulled something in my back, and now my own bathroom feels like a commute with a layover.'
+MESSAGE = (
+    "I have to call in sick: I sneezed at 6:42, pulled something in my back, "
+    "and now my own bathroom feels like a commute with a layover."
+)
 LIMIT = 160
 OUTBOX = Path("/output/entry.txt")
 
 
 def guard(text):
-    """Reject anything that is not one tidy line within the limit."""
+    """Reject anything that is not one tidy excuse within the limit."""
     if not text:
-        raise ValueError("the line is empty")
+        raise ValueError("the excuse is empty")
     if len(text) > LIMIT:
-        raise ValueError(f"line runs {len(text)} chars, limit {LIMIT}")
+        raise ValueError(f"excuse runs {len(text)} chars, limit {LIMIT}")
     if text != text.strip():
-        raise ValueError("line has stray edge whitespace")
+        raise ValueError("excuse has stray edge whitespace")
     if "\n" in text or "\r" in text or "\t" in text:
-        raise ValueError("line must stay on one line")
+        raise ValueError("excuse must stay on one line")
 
 
 def send():
@@ -28,8 +32,9 @@ def send():
     OUTBOX.write_text(MESSAGE, encoding="utf-8")
     stored = OUTBOX.read_text(encoding="utf-8")
     if stored != MESSAGE:
-        raise OSError("stored line does not match the source")
-    print(f"line stored: {len(MESSAGE)} of {LIMIT} chars, {len(MESSAGE.split())} words")
+        raise OSError("stored excuse does not match the source")
+    words = len(MESSAGE.split())
+    print(f"excuse stored: {len(MESSAGE)} of {LIMIT} chars, {words} words")
 
 
 if __name__ == "__main__":
